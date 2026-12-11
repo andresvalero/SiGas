@@ -32,6 +32,10 @@ work/
 temp/
 logs/
 
+# Llaves SSH privadas y carpetas de practica externas
+*.pem
+hola-node/
+
 # NOTA IMPORTANTE PARA EL EQUIPO:
 # NO estamos ignorando 'WEB-INF/lib/*.jar' porque actualmente no usan Maven/Gradle.
 # Sus compañeros necesitarán descargar el conector de MySQL que está ahí para que el proyecto funcione.
