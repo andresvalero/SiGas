@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sigas-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sigas-backend
+  template:
+    metadata:
+      labels:
+        app: sigas-backend
+    spec:
+      containers:
+        - name: tomcat-backend
+          image: sigas-backend:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+        - name: mysql-db
+          image: mysql:8.0
+          args:
+            - "--port=4463"
+            - "--default-authentication-plugin=mysql_native_password"
+            - "--performance-schema=OFF"
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              value: "SIGAS123"
+            - name: MYSQL_DATABASE
+              value: "sigas_db"
+          ports:
+            - containerPort: 4463
+          volumeMounts:
+            - name: initdb
+              mountPath: /docker-entrypoint-initdb.d
+      volumes:
+        - name: initdb
+          configMap:
+            name: mysql-initdb
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sigas-backend-service
+spec:
+  selector:
+    app: sigas-backend
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+  type: ClusterIP

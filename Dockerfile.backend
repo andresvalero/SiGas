@@ -1,0 +1,15 @@
+FROM tomcat:9.0-jdk17-temurin
+
+RUN rm -rf /usr/local/tomcat/webapps/*
+WORKDIR /usr/local/tomcat/webapps/SiGas
+
+COPY Frontend ./Frontend
+COPY WEB-INF/lib ./WEB-INF/lib
+COPY backend ./backend
+COPY index.jsp ./index.jsp
+
+RUN mkdir -p WEB-INF/classes && \
+    javac -encoding UTF-8 -d WEB-INF/classes -cp ".:WEB-INF/lib/*" $(find backend -name "*.java")
+
+EXPOSE 8080
+CMD ["catalina.sh", "run"]

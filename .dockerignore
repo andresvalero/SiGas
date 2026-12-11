@@ -1,0 +1,8 @@
+.git
+.vscode
+Documentacion
+IA uso-carpeta
+*.bat
+*.ps1
+WEB-INF/classes
+
